@@ -1,6 +1,6 @@
 import { GithubIcon } from "./icons";
 import { Wordmark } from "./Logo";
-import { GITHUB_ORG, ORIGIN_TEMPLATE } from "../content";
+import { GITHUB_ORG, LICENSE, ORIGIN_TEMPLATE } from "../content";
 
 export function Footer() {
   return (
@@ -31,7 +31,13 @@ export function Footer() {
           </nav>
         </div>
         <p className="mt-10 font-mono text-xs text-dim">
-          &copy; {new Date().getFullYear()} skillrig
+          &copy; {new Date().getFullYear()} skillrig &middot;{" "}
+          <a
+            href={LICENSE}
+            className="transition-colors hover:text-ink dark:hover:text-paper"
+          >
+            Apache-2.0
+          </a>
         </p>
       </div>
     </footer>
