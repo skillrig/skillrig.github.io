@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Dark theme is class-driven (.dark on <html>); set before paint by the no-flash script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand tokens — OKLCH, neutrals tinted toward the amber hue (no raw #000/#fff). */
+@theme {
+  --color-amber: oklch(0.685 0.135 66);
+  --color-amber-bright: oklch(0.745 0.135 66);
+  --color-amber-deep: oklch(0.60 0.125 64);
+
+  --color-ink: oklch(0.205 0.006 70);
+  --color-ink-soft: oklch(0.36 0.008 70);
+
+  --color-paper: oklch(0.985 0.004 85);
+  --color-paper-dim: oklch(0.965 0.008 85);
+  --color-line: oklch(0.92 0.006 85);
+  /* Muted text — dark enough on paper for WCAG AA body text; flipped for dark below. */
+  --color-dim: oklch(0.50 0.012 78);
+
+  --color-blue: oklch(0.585 0.205 262);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+
+/* Logo recolor variables — one inline SVG, flips with the theme. */
+:root {
+  color-scheme: light;
+  --logo-chevron: var(--color-ink);
+  --logo-diamond: var(--color-amber);
+  --logo-branch: var(--color-paper);
+}
+.dark {
+  color-scheme: dark;
+  --logo-chevron: var(--color-paper);
+  --logo-diamond: var(--color-amber-bright);
+  --logo-branch: var(--color-ink);
+  /* lighten muted text so it clears AA on the dark surface */
+  --color-dim: oklch(0.72 0.01 82);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keep focused targets clear of any sticky header */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .dark body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+
+  /* Visible keyboard focus everywhere; never removed. */
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

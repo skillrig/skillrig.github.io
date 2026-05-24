@@ -1,0 +1,28 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="skillrig">
+  <style>
+    .chevron { stroke: #15161A; }
+    .diamond { fill: #D98A1F; }
+    .branch  { fill: #FBFAF7; stroke: #FBFAF7; }
+    @media (prefers-color-scheme: dark) {
+      .chevron { stroke: #FBFAF7; }
+      .diamond { fill: #E89A2C; }
+      .branch  { fill: #15161A; stroke: #15161A; }
+    }
+  </style>
+  <g class="chevron" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M26 52 L60 69 L94 52"/>
+    <path d="M26 66 L60 83 L94 66"/>
+    <path d="M26 80 L60 97 L94 80"/>
+  </g>
+  <g transform="translate(0,4)">
+    <path class="diamond" d="M66.26 24.13 L87.74 34.87 Q94 38 87.74 41.13 L66.26 51.87 Q60 55 53.74 51.87 L32.26 41.13 Q26 38 32.26 34.87 L53.74 24.13 Q60 21 66.26 24.13 Z"/>
+    <g class="branch" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M60 33 L60 50"/>
+      <path d="M60 46 C60 41, 49 43, 46 38"/>
+      <path d="M60 46 C60 41, 71 43, 74 38"/>
+    </g>
+    <circle class="branch" cx="60" cy="29" r="4"/>
+    <circle class="branch" cx="46" cy="38" r="3.1"/>
+    <circle class="branch" cx="74" cy="38" r="3.1"/>
+  </g>
+</svg>
