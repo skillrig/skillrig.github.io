@@ -24,7 +24,7 @@ const claims: Claim[] = [
   {
     icon: Layers,
     title: "Two scopes, two jobs",
-    body: "Project skills are vendored in git, so the tooling only verifies and detects drift. Global skills are not committed, so there a genuine fetch and restore matters. A repository never depends on anyone's personal setup.",
+    body: "Project skills are vendored in git, so the tooling only verifies and detects drift. Global skills are not committed, so a genuine fetch and restore matters. A repository never depends on anyone's personal setup.",
     detail: "project verifies · global restores",
   },
   {
