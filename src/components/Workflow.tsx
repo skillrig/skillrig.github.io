@@ -2,6 +2,7 @@ type Line = { comment: string; cmd: string };
 
 const lines: Line[] = [
   { comment: "bind a repo to your org's origin", cmd: "skillrig init --origin my-org/skills" },
+  { comment: "search your origin's catalog, offline and deterministic", cmd: "skillrig search commit" },
   { comment: "vendor a skill, pinning its commit and tree SHA", cmd: "skillrig add commit-writer" },
   { comment: "offline, deterministic, a CI-usable exit code", cmd: "skillrig verify" },
   { comment: "cron opens a reviewable PR when upstream advances", cmd: "skillrig bump --pr" },
